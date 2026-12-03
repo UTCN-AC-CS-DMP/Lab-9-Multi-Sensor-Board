@@ -63,7 +63,7 @@ void MPUx::selfCalibrate() {
   delay(100);
 
   currAcl2Cfg = i2cReadByteFromRegister(deviceAddress, IMU_REG_ACL2_CFG);
-  newAcl2Cfg = currAclCfg & 0xF8;
+  newAcl2Cfg = currAcl2Cfg & 0xF8;
   newAcl2Cfg |= 0x06;
   i2cWriteToRegister(deviceAddress, IMU_REG_ACL2_CFG, newAcl2Cfg);
 
