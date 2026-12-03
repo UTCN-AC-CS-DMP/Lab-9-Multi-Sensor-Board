@@ -140,9 +140,9 @@ MPUx::floatThreeVals MPUx::getGyroVals() {
       getThreeValsComp(IMU_REG_GYRO_VALS_X, IMU_REG_GYRO_VALS_Y,
                        IMU_REG_GYRO_VALS_Z, gyroOffset);
 
-  retVal.x = gyroComp.x * 250.0f / 16384.0f;
-  retVal.y = gyroComp.y * 250.0f / 16384.0f;
-  retVal.z = gyroComp.z * 250.0f / 16384.0f;
+  retVal.x = gyroComp.x * 250.0f / 32768.0f;
+  retVal.y = gyroComp.y * 250.0f / 32768.0f;
+  retVal.z = gyroComp.z * 250.0f / 32768.0f;
 
   return retVal;
 }
