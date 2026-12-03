@@ -7,8 +7,8 @@
 #include <cstdlib>
 
 // -=| I2C |=-
-const int I2C_SDA = 9;
-const int I2C_SCL = 10;
+const int I2C_SDA = 21;
+const int I2C_SCL = 22;
 
 void i2cWriteToRegister(const uint8_t deviceAddress,
                         const uint8_t registerAddress, const uint8_t value);
