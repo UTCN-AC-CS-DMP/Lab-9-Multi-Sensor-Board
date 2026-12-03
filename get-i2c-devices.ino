@@ -26,7 +26,7 @@ void setup() {
 void loop() {}
 
 void printAllI2CDevicesOnBus() {
-  uint8_t deviceCounter;
+  uint8_t deviceCounter = 0;
 
   Serial.println("Scanning for devices");
   Serial.println("--------------------");
