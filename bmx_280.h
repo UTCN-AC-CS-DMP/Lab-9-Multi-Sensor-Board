@@ -79,14 +79,16 @@ class BMx280 {
   void populateHumidityCompensationValues();
 
   int32_t getTFine();
-  float getTemperature();
-  float getPressure();
-  float getHumidity();
 
  public:
   BMx280(const uint8_t deviceAddress) : deviceAddress(deviceAddress) {};
 
   void init();
+
+  float getTemperature();  // in degrees Celsius
+  float getPressure();     // in Pa (divide by 100 for hPa)
+  float getHumidity();     // in %RH
+
   void printBMEData();
 };
 
