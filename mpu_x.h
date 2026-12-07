@@ -1,5 +1,5 @@
-#ifndef MPU_UTILS_H
-#define MPU_UTILS_H
+#ifndef MPU_X_H
+#define MPU_X_H
 
 #include "i2c_utils.h"
 
@@ -53,4 +53,4 @@ class MPUx {
   void printMPUData();
 };
 
-#endif  // MPU_UTILS_H
+#endif  // MPU_X_H
