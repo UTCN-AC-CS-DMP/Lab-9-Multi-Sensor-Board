@@ -4,6 +4,14 @@
 #include "i2c_utils.h"
 
 class MPUx {
+ public:
+  // One value per axis; returned by getAcclVals() and getGyroVals()
+  struct floatThreeVals {
+    float x;
+    float y;
+    float z;
+  };
+
  private:
   static uint8_t constexpr IMU_REG_GEN_CFG = 0x1A;
   static uint8_t constexpr IMU_REG_GYRO_CFG = 0x1B;
@@ -23,12 +31,6 @@ class MPUx {
   static uint8_t constexpr IMU_VAL_PWR_MGMT_1_RESET = 0x80;
   static uint8_t constexpr IMU_VAL_REG_INT_BYP_CFG_BYP_EN = 0x02;
 
-  struct floatThreeVals {
-    float x;
-    float y;
-    float z;
-  };
-
   const uint8_t deviceAddress;
 
   floatThreeVals acclOffset = {0.0, 0.0, 0.0};
@@ -40,13 +42,13 @@ class MPUx {
   floatThreeVals getThreeValsComp(uint8_t xAddr, uint8_t yAddr, uint8_t zAddr,
                                   floatThreeVals offset);
 
-  floatThreeVals getAcclVals();
-  floatThreeVals getGyroVals();
-
  public:
   MPUx(const uint8_t deviceAddress) : deviceAddress(deviceAddress) {}
 
   void init();
+
+  floatThreeVals getAcclVals();  // in g
+  floatThreeVals getGyroVals();  // in degrees per second
 
   void printMPUData();
 };
